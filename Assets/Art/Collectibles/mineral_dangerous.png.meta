@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      mineral_dangerous_0: 6726493724726668887
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

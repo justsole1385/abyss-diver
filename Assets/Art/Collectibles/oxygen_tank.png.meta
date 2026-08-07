@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      oxygen_tank_0: -5817265635338540737
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

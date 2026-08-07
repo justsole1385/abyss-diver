@@ -184,7 +184,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      exit_door_0: -1082789631867963538
+      exit_door_1: -1236024360322216198
+      exit_door_2: 6381717956250156127
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
