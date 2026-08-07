@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3089110079763921341}
   - component: {fileID: 1429892075011242456}
   - component: {fileID: -7214548282982314662}
+  - component: {fileID: -3669294886762830524}
   m_Layer: 0
   m_Name: Prefab_Player
   m_TagString: Untagged
@@ -207,3 +208,17 @@ MonoBehaviour:
   verticalOffset: {x: 0, y: 0}
   horizontalSize: {x: 0.31, y: 0.15}
   horizontalOffset: {x: 0, y: 0}
+--- !u!114 &-3669294886762830524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1019090384884265504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4454073286d2f8c46b3ca8abafc1453f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxOxygen: 100
+  drainRate: 5
