@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      enemy_jellyfish_0: -8020611926582755563
+      enemy_jellyfish_1: -5543898404007946823
+      enemy_jellyfish_2: 6290525736741990359
+      enemy_jellyfish_3: -5509565520301072162
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
