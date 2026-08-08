@@ -1,0 +1,83 @@
+using UnityEngine;
+
+/// <summary>
+/// Coordina los estados Playing, Victory y GameOver. Escucha eventos de
+/// OxygenController (oxigeno agotado), PlayerHealth (muerte) y ExitDoor
+/// (victoria), detiene la partida y muestra la pantalla correspondiente.
+/// </summary>
+public class GameStateManager : MonoBehaviour
+{
+    private enum GameState { Playing, Victory, GameOver }
+
+    [Header("Referencias del nivel")]
+    [Tooltip("PlayerHealth no es singleton: arrastra la instancia del jugador de esta escena.")]
+    [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private ExitDoor exitDoor;
+
+    [Header("Paneles de UI")]
+    [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private GameObject gameOverPanel;
+
+    private GameState currentState = GameState.Playing;
+
+    private void OnEnable()
+    {
+        if (OxygenController.Instance != null)
+        {
+            OxygenController.Instance.OnOxygenDepleted += HandleGameOver;
+        }
+        if (playerHealth != null)
+        {
+            playerHealth.OnPlayerDeath += HandleGameOver;
+        }
+        if (exitDoor != null)
+        {
+            exitDoor.OnVictoryTriggered += HandleVictory;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (OxygenController.Instance != null)
+        {
+            OxygenController.Instance.OnOxygenDepleted -= HandleGameOver;
+        }
+        if (playerHealth != null)
+        {
+            playerHealth.OnPlayerDeath -= HandleGameOver;
+        }
+        if (exitDoor != null)
+        {
+            exitDoor.OnVictoryTriggered -= HandleVictory;
+        }
+    }
+
+    private void HandleVictory()
+    {
+        if (currentState != GameState.Playing) return;
+
+        currentState = GameState.Victory;
+        FinishGame(victoryPanel);
+    }
+
+    private void HandleGameOver()
+    {
+        if (currentState != GameState.Playing) return;
+
+        currentState = GameState.GameOver;
+        FinishGame(gameOverPanel);
+    }
+
+    private void FinishGame(GameObject panelToShow)
+    {
+        int finalScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;
+        HighScoreManager.TrySetHighScore(finalScore);
+
+        if (panelToShow != null)
+        {
+            panelToShow.SetActive(true);
+        }
+
+        Time.timeScale = 0f; // pausa el juego; EndScreenController restaura Time.timeScale al reiniciar o salir
+    }
+}
