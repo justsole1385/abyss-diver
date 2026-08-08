@@ -14,7 +14,8 @@ GameObject:
   - component: {fileID: 1369753116722806564}
   - component: {fileID: 7810930118891441314}
   - component: {fileID: 2078125233494634818}
-  m_Layer: 0
+  - component: {fileID: 7522734472219052199}
+  m_Layer: 8
   m_Name: KamikazeFish
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,3 +201,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   destroyDelay: 0.4
+--- !u!114 &7522734472219052199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3946657116577979385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fab492e7bcebd1a4386350c2e733db6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageAmount: 1
+  consumeOnHit: 0
+  destroyInsteadOfDeactivate: 1
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295

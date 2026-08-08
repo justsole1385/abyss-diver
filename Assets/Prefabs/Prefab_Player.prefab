@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 1429892075011242456}
   - component: {fileID: -7214548282982314662}
   - component: {fileID: -3669294886762830524}
-  m_Layer: 0
+  - component: {fileID: -1590189108431301099}
+  m_Layer: 6
   m_Name: Prefab_Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 992659525
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 8915802853564263357, guid: 18497d0e55cd7134d9be2cb8449cd6cb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -222,3 +223,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxOxygen: 100
   drainRate: 5
+--- !u!114 &-1590189108431301099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1019090384884265504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1381cecb62890d14dbe586f17f4ac13c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxLives: 3
+  invulnerabilityDuration: 1.5
+  blinkInterval: 0.1
