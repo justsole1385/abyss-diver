@@ -30,15 +30,20 @@ public class ExitDoor : MonoBehaviour
         }
     }
 
-    private void OnEnable()
+private void OnEnable()
+{
+  
+
+    if (ScoreManager.Instance != null)
     {
-        if (ScoreManager.Instance != null)
-        {
-            ScoreManager.Instance.OnMineralsChanged += HandleMineralsChanged;
-            // Por si ya se cumplio la meta antes de que esta puerta se activara.
-            HandleMineralsChanged(ScoreManager.Instance.MineralsCollected);
-        }
+        ScoreManager.Instance.OnMineralsChanged += HandleMineralsChanged;
+
+
+        HandleMineralsChanged(
+            ScoreManager.Instance.MineralsCollected
+        );
     }
+}
 
     private void OnDisable()
     {
@@ -48,23 +53,31 @@ public class ExitDoor : MonoBehaviour
         }
     }
 
-    private void HandleMineralsChanged(int mineralsCollected)
+private void HandleMineralsChanged(int mineralsCollected)
+{
+    
+
+    if (isUnlocked) return;
+    if (mineralsCollected < requiredMinerals) return;
+
+    isUnlocked = true;
+
+    
+
+    if (animator != null)
     {
-        if (isUnlocked) return;
-        if (mineralsCollected < requiredMinerals) return;
-
-        isUnlocked = true;
-        if (animator != null)
-        {
-            animator.SetBool(UnlockedBool, true);
-        }
+        animator.SetBool(UnlockedBool, true);
     }
+}
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!isUnlocked) return;
-        if (!other.CompareTag("Player")) return;
+private void OnTriggerEnter2D(Collider2D other)
+{
+    
 
-        OnVictoryTriggered?.Invoke();
-    }
+    if (!isUnlocked) return;
+    if (!other.CompareTag("Player")) return;
+
+
+    OnVictoryTriggered?.Invoke();
+}
 }

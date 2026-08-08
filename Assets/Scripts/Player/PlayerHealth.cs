@@ -83,17 +83,18 @@ public class PlayerHealth : MonoBehaviour
         OnLivesChanged?.Invoke(currentLives, maxLives);
     }
 
-    private void Die()
-    {
-        isInvulnerable = true; // evita dano adicional mientras se procesa la derrota
-        if (invulnerabilityRoutine != null)
-        {
-            StopCoroutine(invulnerabilityRoutine);
-        }
+private void Die()
+{
+    isInvulnerable = true;
 
-        OnPlayerDeath?.Invoke();
-        // GameStateManager (Justin) escucha este evento para mostrar la pantalla de Game Over.
+    if (invulnerabilityRoutine != null)
+    {
+        StopCoroutine(invulnerabilityRoutine);
     }
+
+
+    OnPlayerDeath?.Invoke();
+}
 
     private IEnumerator InvulnerabilityCoroutine()
     {
