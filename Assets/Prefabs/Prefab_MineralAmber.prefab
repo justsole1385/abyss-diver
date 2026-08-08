@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1639133965955793997}
   - component: {fileID: 7241816901258121632}
   - component: {fileID: 4271460744496123171}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Prefab_MineralAmber
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 992659525
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -7862271062474854814, guid: da9fc06272ae4ce429653ba117a3b764, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

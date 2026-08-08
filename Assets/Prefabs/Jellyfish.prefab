@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6779896769734903066}
   - component: {fileID: 6723915691472913931}
   - component: {fileID: 4025042199481743290}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Jellyfish
   m_TagString: Untagged
   m_Icon: {fileID: 0}

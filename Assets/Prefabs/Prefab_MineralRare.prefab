@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1639133965955793997}
   - component: {fileID: 7241816901258121632}
   - component: {fileID: 4271460744496123171}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Prefab_MineralRare
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 992659525
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -3781534136070084814, guid: 8e4b621df91ccb24c8eb9b630642bd13, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
