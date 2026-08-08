@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class OxygenController : MonoBehaviour
 {
+    public static OxygenController Instance { get; private set; }
+
     [Header("Configuración de Oxígeno")]
     [SerializeField] private float maxOxygen = 100f;
     [SerializeField] private float drainRate = 5f; // Oxígeno consumido por segundo
@@ -15,6 +17,18 @@ public class OxygenController : MonoBehaviour
 
     public float CurrentOxygen => currentOxygen;
     public float MaxOxygen => maxOxygen;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     private void Start()
     {
