@@ -41,11 +41,26 @@ TagManager:
   - name: Background
     uniqueID: 3571008593
     locked: 0
-  - name: Default
-    uniqueID: 0
+  - name: Environment
+    uniqueID: 1767721417
+    locked: 0
+  - name: Collectibles
+    uniqueID: 2595159439
+    locked: 0
+  - name: Enemies
+    uniqueID: 1697342491
     locked: 0
   - name: Player
-    uniqueID: 992659525
+    uniqueID: 2912136495
+    locked: 0
+  - name: Effects
+    uniqueID: 3334329845
+    locked: 0
+  - name: UI
+    uniqueID: 1045118851
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0
   m_RenderingLayers:
   - Default
