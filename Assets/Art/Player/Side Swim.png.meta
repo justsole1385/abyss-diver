@@ -259,7 +259,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Side Swim_0: -3439670541098679493
+      Side Swim_1: 384513392582429298
+      Side Swim_2: -5433180128322017454
+      Side Swim_3: -5951907461166838015
+      Side Swim_4: -7361228647039140481
+      Side Swim_5: 9086624648166699993
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
