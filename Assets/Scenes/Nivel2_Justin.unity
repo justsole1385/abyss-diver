@@ -11478,7 +11478,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DIVE COMPLETE
+  m_text: COMPLETADO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: eef2ff432b4918f4881855f0ee8cc209, type: 2}
   m_sharedMaterial: {fileID: -6430056188820543430, guid: eef2ff432b4918f4881855f0ee8cc209, type: 2}
@@ -12013,7 +12013,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 368834752}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 879312124}
+        m_TargetAssemblyTypeName: EndScreenController, Assembly-CSharp
+        m_MethodName: GoToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &368834752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12966,7 +12978,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 454532995}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 879312124}
+        m_TargetAssemblyTypeName: EndScreenController, Assembly-CSharp
+        m_MethodName: RestartLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &454532995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14953,7 +14977,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 747825516}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1023973601}
+        m_TargetAssemblyTypeName: EndScreenController, Assembly-CSharp
+        m_MethodName: GoToLevelSelect
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &747825516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15386,7 +15422,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DIVE FAILED
+  m_text: FALLASTE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: eef2ff432b4918f4881855f0ee8cc209, type: 2}
   m_sharedMaterial: {fileID: -6430056188820543430, guid: eef2ff432b4918f4881855f0ee8cc209, type: 2}
@@ -16786,7 +16822,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1160356785}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1023973601}
+        m_TargetAssemblyTypeName: EndScreenController, Assembly-CSharp
+        m_MethodName: RestartLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1160356785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19841,7 +19889,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1764354451}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1023973601}
+        m_TargetAssemblyTypeName: EndScreenController, Assembly-CSharp
+        m_MethodName: GoToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1764354451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20955,7 +21015,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2053530052}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 879312124}
+        m_TargetAssemblyTypeName: EndScreenController, Assembly-CSharp
+        m_MethodName: GoToLevelSelect
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2053530052
 MonoBehaviour:
   m_ObjectHideFlags: 0
