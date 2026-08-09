@@ -16,70 +16,133 @@ public class HudController : MonoBehaviour
     [SerializeField] private Sprite heartFull;
     [SerializeField] private Sprite heartEmpty;
 
+    [Header("Puntuacion")]
+    [SerializeField] private Text scoreText;
+    [SerializeField] private Text mineralsText;
+    [SerializeField] private int mineralGoal = 7;
+
     private OxygenController oxygenController;
     private PlayerHealth playerHealth;
+    
+    private bool oxygenSubscribed;
+    private bool livesSubscribed;
+    private bool scoreSubscribed;
+private ScoreManager scoreManager;
 
-    private void Start()
+private void OnEnable()
     {
-        // OxygenController usa Singleton.
-        oxygenController = OxygenController.Instance;
+        SubscribeToControllers();
+    }
 
-        // PlayerHealth no es Singleton, por eso buscamos
-        // al jugador de la escena mediante su Tag.
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-
-        if (playerObject != null)
+private void OnDisable()
+    {
+        if (oxygenSubscribed && oxygenController != null)
         {
-            playerHealth = playerObject.GetComponent<PlayerHealth>();
+            oxygenController.OnOxygenChanged -= UpdateOxygenUI;
+            oxygenSubscribed = false;
         }
 
-        // OXIGENO
-        if (oxygenController != null)
+        if (livesSubscribed && playerHealth != null)
         {
-            oxygenController.OnOxygenChanged += UpdateOxygenUI;
-
-            // Sincroniza el HUD inmediatamente.
-            UpdateOxygenUI(
-                oxygenController.CurrentOxygen,
-                oxygenController.MaxOxygen
-            );
-        }
-        else
-        {
-            Debug.LogError(
-                "HudController: no se encontro OxygenController.Instance."
-            );
+            playerHealth.OnLivesChanged -= UpdateLivesUI;
+            livesSubscribed = false;
         }
 
-        // VIDAS
-        if (playerHealth != null)
+        if (scoreSubscribed && scoreManager != null)
         {
-            playerHealth.OnLivesChanged += UpdateLivesUI;
-
-            // Sincroniza el HUD inmediatamente.
-            UpdateLivesUI(
-                playerHealth.CurrentLives,
-                playerHealth.MaxLives
-            );
-        }
-        else
-        {
-            Debug.LogError(
-                "HudController: no se encontro PlayerHealth en el jugador."
-            );
+            scoreManager.OnScoreChanged -= UpdateScoreUI;
+            scoreManager.OnMineralsChanged -= UpdateMineralsUI;
+            scoreSubscribed = false;
         }
     }
 
-    private void OnDestroy()
+    private void Start()
     {
-        if (oxygenController != null)
+        SubscribeToControllers();
+    }
+
+    private void SubscribeToControllers()
+    {
+        if (!oxygenSubscribed)
         {
-            oxygenController.OnOxygenChanged -= UpdateOxygenUI;
+            oxygenController = OxygenController.Instance;
+            if (oxygenController != null)
+            {
+                oxygenController.OnOxygenChanged += UpdateOxygenUI;
+                oxygenSubscribed = true;
+                UpdateOxygenUI(
+                    oxygenController.CurrentOxygen,
+                    oxygenController.MaxOxygen
+                );
+            }
+            else
+            {
+                Debug.LogError(
+                    "HudController: no se encontro OxygenController.Instance."
+                );
+            }
         }
 
-        if (playerHealth != null)
+        if (!livesSubscribed)
         {
-            playerHealth.OnLivesChanged -= UpdateLivesUI;
+            GameObject playerObject =
+                GameObject.FindGameObjectWithTag("Player");
+
+            playerHealth = playerObject != null
+                ? playerObject.GetComponent<PlayerHealth>()
+                : null;
+
+            if (playerHealth != null)
+            {
+                playerHealth.OnLivesChanged += UpdateLivesUI;
+                livesSubscribed = true;
+                UpdateLivesUI(
+                    playerHealth.CurrentLives,
+                    playerHealth.MaxLives
+                );
+            }
+            else
+            {
+                Debug.LogError(
+                    "HudController: no se encontro PlayerHealth en el jugador."
+                );
+            }
+        }
+
+        if (!scoreSubscribed)
+        {
+            scoreManager = ScoreManager.Instance;
+            if (scoreManager != null)
+            {
+                scoreManager.OnScoreChanged += UpdateScoreUI;
+                scoreManager.OnMineralsChanged += UpdateMineralsUI;
+                scoreSubscribed = true;
+                UpdateScoreUI(scoreManager.CurrentScore);
+                UpdateMineralsUI(scoreManager.MineralsCollected);
+            }
+            else
+            {
+                Debug.LogError(
+                    "HudController: no se encontro ScoreManager.Instance."
+                );
+            }
+        }
+    }
+
+    private void UpdateScoreUI(int score)
+    {
+        if (scoreText != null)
+        {
+            scoreText.text = "SCORE " + score;
+        }
+    }
+
+    private void UpdateMineralsUI(int minerals)
+    {
+        if (mineralsText != null)
+        {
+            mineralsText.text =
+                "MINERALS " + minerals + " / " + mineralGoal;
         }
     }
 
