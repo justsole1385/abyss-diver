@@ -137,6 +137,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 449db96053ec1bc499861a2f77520656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  collectSound: {fileID: 0}
+  collectSound: {fileID: 8300000, guid: 8551f1c88a44a7b4f9a78619d0948f45, type: 3}
   scoreValue: 300
   mineralValue: 1

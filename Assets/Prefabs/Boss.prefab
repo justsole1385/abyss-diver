@@ -211,6 +211,8 @@ MonoBehaviour:
   maxHealth: 5
   animator: {fileID: 0}
   spriteRenderer: {fileID: 0}
+  damageSfx: {fileID: 8300000, guid: 00c840e228548454ba1b0227938a6328, type: 3}
+  damageSfxVolume: 1
   detectionRange: 8
   attackRange: 1
   moveSpeed: 4

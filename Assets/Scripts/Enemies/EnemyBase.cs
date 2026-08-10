@@ -17,6 +17,9 @@ public class EnemyBase : MonoBehaviour
     [SerializeField] protected Animator animator;
     [SerializeField] protected SpriteRenderer spriteRenderer;
 
+    [Header("Audio")]
+[SerializeField] protected AudioClip damageSfx;
+[SerializeField, Range(0f, 1f)] protected float damageSfxVolume = 1f;
     protected int currentHealth;
     protected Transform playerTransform;
     protected bool isDefeated;
@@ -50,17 +53,19 @@ public class EnemyBase : MonoBehaviour
         }
     }
 
-    public virtual void TakeDamage(int amount = 1)
+  public virtual void TakeDamage(int amount = 1)
+{
+    if (isDefeated || maxHealth <= 0) return;
+
+    currentHealth -= amount;
+
+    SfxPlayer.Play(damageSfx, damageSfxVolume);
+
+    if (currentHealth <= 0)
     {
-        if (isDefeated || maxHealth <= 0) return;
-
-        currentHealth -= amount;
-
-        if (currentHealth <= 0)
-        {
-            Defeat();
-        }
+        Defeat();
     }
+}
 
     /// <summary>
     /// Marca al enemigo como derrotado y dispara el evento una sola vez.

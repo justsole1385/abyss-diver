@@ -14,7 +14,7 @@ public abstract class Collectible : MonoBehaviour
 
             if (collectSound != null)
             {
-                AudioSource.PlayClipAtPoint(collectSound, transform.position);
+                SfxPlayer.Play(collectSound);
             }
 
             Destroy(gameObject);

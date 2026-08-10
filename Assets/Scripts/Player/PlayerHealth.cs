@@ -16,6 +16,10 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float invulnerabilityDuration = 1.5f;
     [SerializeField] private float blinkInterval = 0.1f;
 
+    [Header("Audio")]
+[SerializeField] private AudioClip damageSfx;
+[SerializeField, Range(0f, 1f)] private float damageSfxVolume = 1f;
+
     private int currentLives;
     private bool isInvulnerable;
     private SpriteRenderer spriteRenderer;
@@ -55,7 +59,7 @@ public class PlayerHealth : MonoBehaviour
         if (isInvulnerable || currentLives <= 0) return;
 
         currentLives = Mathf.Max(0, currentLives - amount);
-
+         SfxPlayer.Play(damageSfx, damageSfxVolume);
         OnDamageTaken?.Invoke(currentLives);
         OnLivesChanged?.Invoke(currentLives, maxLives);
 

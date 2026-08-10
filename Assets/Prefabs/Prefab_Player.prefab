@@ -240,6 +240,8 @@ MonoBehaviour:
   maxLives: 3
   invulnerabilityDuration: 1.5
   blinkInterval: 0.1
+  damageSfx: {fileID: 8300000, guid: 2a28a37bba89fc548a7dd3c9dd438be9, type: 3}
+  damageSfxVolume: 1
 --- !u!1 &6184466204350651913
 GameObject:
   m_ObjectHideFlags: 0

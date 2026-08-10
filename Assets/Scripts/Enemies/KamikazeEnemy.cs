@@ -64,6 +64,26 @@ public class KamikazeEnemy : EnemyBase
         }
     }
 
+    protected override void Defeat()
+{
+    if (!TryMarkDefeated()) return;
+
+    hasExploded = true;
+    rb.linearVelocity = Vector2.zero;
+
+    Collider2D col = GetComponent<Collider2D>();
+    if (col != null)
+    {
+        col.enabled = false;
+    }
+
+    if (animator != null)
+    {
+        animator.SetTrigger(DeathTrigger);
+    }
+
+    Destroy(gameObject, destroyDelay);
+}
     private void Explode()
     {
         hasExploded = true;

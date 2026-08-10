@@ -147,5 +147,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 595c38deb839c07468dc1894c1d25a4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  collectSound: {fileID: 0}
-  oxygenAmount: 25
+  collectSound: {fileID: 8300000, guid: 16af2a64a7afc41428ba6c48b8508a36, type: 3}
+  oxygenAmount: 20

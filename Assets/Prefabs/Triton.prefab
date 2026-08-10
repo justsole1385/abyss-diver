@@ -152,13 +152,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.78125, y: 1.375}
+    oldSize: {x: 1.5625, y: 2.75}
     newSize: {x: 0.25, y: 0.44}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 2}
   m_EdgeRadius: 0
 --- !u!50 &6760519537076109104
 Rigidbody2D:
@@ -202,6 +202,8 @@ MonoBehaviour:
   maxHealth: 5
   animator: {fileID: 0}
   spriteRenderer: {fileID: 0}
+  damageSfx: {fileID: 8300000, guid: 00c840e228548454ba1b0227938a6328, type: 3}
+  damageSfxVolume: 1
   detectionRange: 5
   attackInterval: 2
   projectilePrefab: {fileID: 1372727729320747370, guid: a53339c66a403b543bdb090e4cc8c0ae, type: 3}
