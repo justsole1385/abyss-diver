@@ -1,10 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Enemigo tipo pez: detecta al jugador dentro de un rango y dispara
-/// proyectiles hacia el con un intervalo controlado. No se acerca al
-/// jugador, solo se orienta y ataca a distancia.
-/// Requiere un punto hijo "ProjectileSpawn" y el prefab de EnemyProjectile.
+/// Enemigo tipo Triton: detecta al jugador dentro de un rango y dispara
+/// proyectiles hacia el con un intervalo controlado.
 /// </summary>
 public class ShootingEnemy : EnemyBase
 {
@@ -17,7 +15,17 @@ public class ShootingEnemy : EnemyBase
     [SerializeField] private Transform projectileSpawnPoint;
     [SerializeField] private float projectileSpeed = 3f;
 
-    private static readonly int ShootTrigger = Animator.StringToHash("Shoot");
+    [Header("Muerte")]
+    [SerializeField] private float deathDuration = 0.6f;
+
+    private static readonly int ShootTrigger =
+        Animator.StringToHash("Shoot");
+
+    private static readonly int HurtTrigger =
+        Animator.StringToHash("Hurt");
+
+    private static readonly int DeathTrigger =
+        Animator.StringToHash("Death");
 
     private float attackTimer;
 
@@ -27,8 +35,8 @@ public class ShootingEnemy : EnemyBase
 
         if (projectileSpawnPoint == null)
         {
-            // Fallback por si no se asigno manualmente en el inspector.
             Transform found = transform.Find("ProjectileSpawn");
+
             if (found != null)
             {
                 projectileSpawnPoint = found;
@@ -42,9 +50,11 @@ public class ShootingEnemy : EnemyBase
 
     private void Update()
     {
+        // Una vez derrotado deja inmediatamente de detectar/disparar.
         if (isDefeated) return;
 
         float? distance = DistanceToPlayer();
+
         if (distance == null) return;
 
         attackTimer -= Time.deltaTime;
@@ -65,7 +75,9 @@ public class ShootingEnemy : EnemyBase
     {
         if (spriteRenderer == null || playerTransform == null) return;
 
-        float direction = playerTransform.position.x - transform.position.x;
+        float direction =
+            playerTransform.position.x - transform.position.x;
+
         if (Mathf.Abs(direction) > 0.01f)
         {
             spriteRenderer.flipX = direction < 0f;
@@ -81,15 +93,70 @@ public class ShootingEnemy : EnemyBase
 
         if (projectilePrefab == null || playerTransform == null) return;
 
-        GameObject projectileObject = Instantiate(projectilePrefab, projectileSpawnPoint.position, Quaternion.identity);
+        GameObject projectileObject = Instantiate(
+            projectilePrefab,
+            projectileSpawnPoint.position,
+            Quaternion.identity
+        );
 
-        Vector2 direction = ((Vector2)playerTransform.position - (Vector2)projectileSpawnPoint.position).normalized;
+        Vector2 direction =
+            ((Vector2)playerTransform.position -
+             (Vector2)projectileSpawnPoint.position).normalized;
 
-        EnemyProjectile projectile = projectileObject.GetComponent<EnemyProjectile>();
+        EnemyProjectile projectile =
+            projectileObject.GetComponent<EnemyProjectile>();
+
         if (projectile != null)
         {
             projectile.Launch(direction, projectileSpeed);
         }
+    }
+
+    public override void TakeDamage(int amount = 1)
+    {
+        // EnemyBase resta la vida y, si llega a cero,
+        // llamara automaticamente a nuestro Defeat().
+        base.TakeDamage(amount);
+
+        // Si sobrevivio al golpe, muestra Hurt.
+        if (!isDefeated && animator != null)
+        {
+            animator.SetTrigger(HurtTrigger);
+        }
+    }
+
+    protected override void Defeat()
+    {
+        // Marca la muerte y dispara OnEnemyDefeated.
+        if (!TryMarkDefeated()) return;
+
+        // Detiene cualquier movimiento fisico que pudiera tener.
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+
+        // Ya muerto no debe seguir colisionando ni recibiendo disparos.
+        Collider2D[] colliders =
+            GetComponentsInChildren<Collider2D>();
+
+        foreach (Collider2D col in colliders)
+        {
+            col.enabled = false;
+        }
+
+        // Reproduce la animacion Death.
+        if (animator != null)
+        {
+            animator.ResetTrigger(HurtTrigger);
+            animator.ResetTrigger(ShootTrigger);
+            animator.SetTrigger(DeathTrigger);
+        }
+
+        // Espera para permitir que Death termine.
+        Destroy(gameObject, deathDuration);
     }
 
     private void OnDrawGizmosSelected()
