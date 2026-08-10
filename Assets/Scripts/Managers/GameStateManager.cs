@@ -20,12 +20,11 @@ public class GameStateManager : MonoBehaviour
 
     private GameState currentState = GameState.Playing;
 
+    private OxygenController subscribedOxygenController;
+
     private void OnEnable()
     {
-        if (OxygenController.Instance != null)
-        {
-            OxygenController.Instance.OnOxygenDepleted += HandleGameOver;
-        }
+        TrySubscribeToOxygen();
 
         if (playerHealth != null)
         {
@@ -38,12 +37,14 @@ public class GameStateManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        TrySubscribeToOxygen();
+    }
+
     private void OnDisable()
     {
-        if (OxygenController.Instance != null)
-        {
-            OxygenController.Instance.OnOxygenDepleted -= HandleGameOver;
-        }
+        UnsubscribeFromOxygen();
 
         if (playerHealth != null)
         {
@@ -56,8 +57,36 @@ public class GameStateManager : MonoBehaviour
         }
     }
 
+    private void TrySubscribeToOxygen()
+    {
+        OxygenController oxygenController = OxygenController.Instance;
+
+        if (oxygenController == null ||
+            oxygenController == subscribedOxygenController)
+        {
+            return;
+        }
+
+        UnsubscribeFromOxygen();
+
+        subscribedOxygenController = oxygenController;
+        subscribedOxygenController.OnOxygenDepleted += HandleGameOver;
+    }
+
+    private void UnsubscribeFromOxygen()
+    {
+        if (subscribedOxygenController == null)
+        {
+            return;
+        }
+
+        subscribedOxygenController.OnOxygenDepleted -= HandleGameOver;
+        subscribedOxygenController = null;
+    }
+
     /// <summary>
-    /// Permite activar la victoria desde fuentes externas, como al derrotar al Jefe de Nivel 3.
+    /// Permite activar la victoria desde fuentes externas,
+    /// como al derrotar al jefe de Nivel 3.
     /// </summary>
     public void TriggerVictory()
     {
@@ -82,7 +111,10 @@ public class GameStateManager : MonoBehaviour
 
     private void FinishGame(GameObject panelToShow)
     {
-        int finalScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;
+        int finalScore = ScoreManager.Instance != null
+            ? ScoreManager.Instance.CurrentScore
+            : 0;
+
         HighScoreManager.TrySetHighScore(finalScore);
 
         if (panelToShow != null)
@@ -90,6 +122,6 @@ public class GameStateManager : MonoBehaviour
             panelToShow.SetActive(true);
         }
 
-        Time.timeScale = 0f; // pausa el juego; EndScreenController restaura Time.timeScale al reiniciar o salir
+        Time.timeScale = 0f;
     }
 }

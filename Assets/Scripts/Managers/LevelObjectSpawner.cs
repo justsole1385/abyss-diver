@@ -6,56 +6,61 @@ public class LevelObjectSpawner : MonoBehaviour
     [Header("Configuración de Nivel")]
     [SerializeField] private LevelConfig levelConfig;
 
-    [Header("Prefabs a Generar")]
-    [SerializeField] private GameObject[] collectiblePrefabs;
+    [Header("Prefabs por categoría")]
+    [SerializeField] private GameObject[] mineralPrefabs;
+    [SerializeField] private GameObject[] oxygenPrefabs;
+    [SerializeField] private GameObject[] threatPrefabs;
 
-    [Header("Puntos de Aparición")]
-    [SerializeField] private Transform[] spawnPoints;
+    [Header("Puntos de Aparición Seguros")]
+    [SerializeField] private Transform spawnPointsRoot;
 
-    private float spawnTimer = 0f;
-    private List<GameObject> activeObjects = new List<GameObject>();
+    private readonly List<GameObject> activeObjects = new List<GameObject>();
+    private readonly List<Transform> availableSpawnPoints = new List<Transform>();
 
-    private void Update()
+    private void Start()
     {
-        if (levelConfig == null || spawnPoints == null || spawnPoints.Length == 0 || collectiblePrefabs == null || collectiblePrefabs.Length == 0) 
-            return;
-
-        activeObjects.RemoveAll(item => item == null);
-
-        spawnTimer += Time.deltaTime;
-
-        if (spawnTimer >= levelConfig.spawnInterval)
-        {
-            spawnTimer = 0f;
-
-            if (activeObjects.Count < levelConfig.maxActiveSpawnedObjects)
-            {
-                SpawnRandomCollectible();
-            }
-        }
+        SpawnInitialLayout();
     }
 
-    private void SpawnRandomCollectible()
+    private void SpawnInitialLayout()
     {
-        int randomPointIndex = Random.Range(0, spawnPoints.Length);
-        int randomPrefabIndex = Random.Range(0, collectiblePrefabs.Length);
-
-        Transform spawnPoint = spawnPoints[randomPointIndex];
-        GameObject prefab = collectiblePrefabs[randomPrefabIndex];
-
-        if (prefab == null || spawnPoint == null)
+        if (levelConfig == null || spawnPointsRoot == null)
         {
-            Debug.LogWarning("LevelObjectSpawner: Se intentó generar un objeto pero el Prefab o SpawnPoint es nulo.");
+            Debug.LogWarning("LevelObjectSpawner: falta la configuración del nivel o SpawnPoints.");
             return;
         }
 
-        GameObject newObject = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
-        
-        if (string.IsNullOrEmpty(newObject.tag) || newObject.CompareTag("Untagged"))
+        availableSpawnPoints.Clear();
+        foreach (Transform spawnPoint in spawnPointsRoot)
         {
-            newObject.tag = "Collectible";
+            if (spawnPoint != null)
+                availableSpawnPoints.Add(spawnPoint);
         }
 
-        activeObjects.Add(newObject);
+        SpawnCategory(mineralPrefabs, levelConfig.minMineralSpawns, levelConfig.maxMineralSpawns);
+        SpawnCategory(oxygenPrefabs, levelConfig.minOxygenSpawns, levelConfig.maxOxygenSpawns);
+        SpawnCategory(threatPrefabs, levelConfig.minThreatSpawns, levelConfig.maxThreatSpawns);
+    }
+
+    private void SpawnCategory(GameObject[] prefabs, int minimum, int maximum)
+    {
+        if (prefabs == null || prefabs.Length == 0 || availableSpawnPoints.Count == 0)
+            return;
+
+        int count = Mathf.Min(Random.Range(minimum, maximum + 1), availableSpawnPoints.Count);
+        for (int i = 0; i < count; i++)
+        {
+            int pointIndex = Random.Range(0, availableSpawnPoints.Count);
+            int prefabIndex = Random.Range(0, prefabs.Length);
+            Transform spawnPoint = availableSpawnPoints[pointIndex];
+            GameObject prefab = prefabs[prefabIndex];
+
+            availableSpawnPoints.RemoveAt(pointIndex);
+
+            if (prefab == null)
+                continue;
+
+            activeObjects.Add(Instantiate(prefab, spawnPoint.position, prefab.transform.rotation));
+        }
     }
 }

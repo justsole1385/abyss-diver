@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxOxygen: 100
   oxygenDrainRate: 4
-  targetMinerals: 10
-  spawnInterval: 1.5
-  maxActiveSpawnedObjects: 8
+  targetMinerals: 3
+  minMineralSpawns: 3
+  maxMineralSpawns: 3
+  minOxygenSpawns: 2
+  maxOxygenSpawns: 4
+  minThreatSpawns: 3
+  maxThreatSpawns: 5

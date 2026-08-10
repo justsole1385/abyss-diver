@@ -8,9 +8,13 @@ public class LevelConfig : ScriptableObject
     public float oxygenDrainRate = 4f;
 
     [Header("Objetivo del Nivel")]
-    public int targetMinerals = 10;
+    public int targetMinerals = 3;
 
-    [Header("Generación de Objetos")]
-    public float spawnInterval = 3.5f;
-    public int maxActiveSpawnedObjects = 6;
+    [Header("Generación inicial de Nivel 1")]
+    public int minMineralSpawns = 3;
+    public int maxMineralSpawns = 3;
+    public int minOxygenSpawns = 2;
+    public int maxOxygenSpawns = 4;
+    public int minThreatSpawns = 3;
+    public int maxThreatSpawns = 5;
 }

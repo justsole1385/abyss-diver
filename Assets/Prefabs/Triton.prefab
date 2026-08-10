@@ -158,7 +158,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.25, y: 0.44}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!50 &6760519537076109104
 Rigidbody2D:
@@ -207,6 +207,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1372727729320747370, guid: a53339c66a403b543bdb090e4cc8c0ae, type: 3}
   projectileSpawnPoint: {fileID: 311776799371854426}
   projectileSpeed: 3
+  deathDuration: 0.6
 --- !u!1 &4994975347971601227
 GameObject:
   m_ObjectHideFlags: 0

@@ -251,6 +251,9 @@ GameObject:
   - component: {fileID: 4012220598859059257}
   - component: {fileID: 3280638117159994777}
   - component: {fileID: 8784566927206493120}
+  - component: {fileID: 9207109648685125680}
+  - component: {fileID: 7468224714141048149}
+  - component: {fileID: 6653047683371135771}
   m_Layer: 0
   m_Name: PlayerShooter
   m_TagString: Untagged
@@ -343,6 +346,61 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1372727729320747370, guid: b9a67f3c9b7682249b9208b75f872497, type: 3}
   projectileSpawnPoint: {fileID: 5008417623309923027}
   fireCooldown: 1
+--- !u!50 &9207109648685125680
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6184466204350651913}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &7468224714141048149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6184466204350651913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5162e49a569e71f4583a775a2940da5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 5
+--- !u!114 &6653047683371135771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6184466204350651913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27db050cc16379740b4f1fbb2ccb4adb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectilePrefab: {fileID: 1372727729320747370, guid: b9a67f3c9b7682249b9208b75f872497, type: 3}
+  projectileSpawnPoint: {fileID: 5008417623309923027}
+  fireCooldown: 0.4
 --- !u!1 &6772998208315052622
 GameObject:
   m_ObjectHideFlags: 0
