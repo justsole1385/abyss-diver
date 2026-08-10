@@ -13,6 +13,11 @@ public class LevelSelectController : MonoBehaviour
         SceneManager.LoadScene("Nivel2_Justin");
     }
 
+    public void LoadBossLevel()
+    {
+        SceneManager.LoadScene("Nivel3_Boss");
+    }
+
     public void BackToMenu()
     {
         SceneManager.LoadScene("MenuPrincipal");
