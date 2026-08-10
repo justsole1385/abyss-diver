@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8224528990881222798}
   - component: {fileID: 547530225639515828}
   - component: {fileID: -7103230099917741545}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -215,3 +215,4 @@ MonoBehaviour:
   attackRange: 1
   moveSpeed: 4
   attackCooldown: 3
+  deathAnimationDuration: 2

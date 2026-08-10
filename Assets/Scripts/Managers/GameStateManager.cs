@@ -20,68 +20,66 @@ public class GameStateManager : MonoBehaviour
 
     private GameState currentState = GameState.Playing;
 
-private void OnEnable()
-{
-
-
-    if (OxygenController.Instance != null)
+    private void OnEnable()
     {
-        OxygenController.Instance.OnOxygenDepleted += HandleGameOver;
-        ;
+        if (OxygenController.Instance != null)
+        {
+            OxygenController.Instance.OnOxygenDepleted += HandleGameOver;
+        }
+
+        if (playerHealth != null)
+        {
+            playerHealth.OnPlayerDeath += HandleGameOver;
+        }
+
+        if (exitDoor != null)
+        {
+            exitDoor.OnVictoryTriggered += HandleVictory;
+        }
     }
 
-if (playerHealth != null)
-{
-    playerHealth.OnPlayerDeath += HandleGameOver;
-    
-}
-
-    if (exitDoor != null)
+    private void OnDisable()
     {
-        exitDoor.OnVictoryTriggered += HandleVictory;
-       
-    }
-}
-private void OnDisable()
-{
-   
+        if (OxygenController.Instance != null)
+        {
+            OxygenController.Instance.OnOxygenDepleted -= HandleGameOver;
+        }
 
-    if (OxygenController.Instance != null)
-    {
-        OxygenController.Instance.OnOxygenDepleted -= HandleGameOver;
+        if (playerHealth != null)
+        {
+            playerHealth.OnPlayerDeath -= HandleGameOver;
+        }
+
+        if (exitDoor != null)
+        {
+            exitDoor.OnVictoryTriggered -= HandleVictory;
+        }
     }
 
-    if (playerHealth != null)
+    /// <summary>
+    /// Permite activar la victoria desde fuentes externas, como al derrotar al Jefe de Nivel 3.
+    /// </summary>
+    public void TriggerVictory()
     {
-        playerHealth.OnPlayerDeath -= HandleGameOver;
+        HandleVictory();
     }
 
-    if (exitDoor != null)
+    private void HandleGameOver()
     {
-        exitDoor.OnVictoryTriggered -= HandleVictory;
+        if (currentState != GameState.Playing) return;
+
+        currentState = GameState.GameOver;
+        FinishGame(gameOverPanel);
     }
-}
 
+    private void HandleVictory()
+    {
+        if (currentState != GameState.Playing) return;
 
-private void HandleGameOver()
-{
+        currentState = GameState.Victory;
+        FinishGame(victoryPanel);
+    }
 
-
-    if (currentState != GameState.Playing) return;
-
-    currentState = GameState.GameOver;
-    FinishGame(gameOverPanel);
-}
-
-private void HandleVictory()
-{
-  
-
-    if (currentState != GameState.Playing) return;
-
-    currentState = GameState.Victory;
-    FinishGame(victoryPanel);
-}
     private void FinishGame(GameObject panelToShow)
     {
         int finalScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;

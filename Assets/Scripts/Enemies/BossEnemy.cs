@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -9,6 +10,10 @@ public class BossEnemy : EnemyBase
     [SerializeField] private float moveSpeed = 1.5f;
     [SerializeField] private float attackCooldown = 1.5f;
 
+    [Header("Muerte y Victoria")]
+    [Tooltip("Duración en segundos de la animación de muerte antes de mostrar la victoria")]
+    [SerializeField] private float deathAnimationDuration = 2.0f;
+
     private static readonly int AttackTrigger = Animator.StringToHash("Attack");
     private static readonly int HurtTrigger = Animator.StringToHash("Hurt");
     private static readonly int DeathTrigger = Animator.StringToHash("Death");
@@ -16,6 +21,7 @@ public class BossEnemy : EnemyBase
     private Rigidbody2D rb;
     private Collider2D col;
     private float attackTimer;
+    private bool isDying = false;
 
     protected override void Awake()
     {
@@ -26,7 +32,7 @@ public class BossEnemy : EnemyBase
 
     private void Update()
     {
-        if (isDefeated) return;
+        if (isDefeated || isDying) return;
 
         float? distance = DistanceToPlayer();
         if (distance == null) return;
@@ -90,10 +96,11 @@ public class BossEnemy : EnemyBase
 
     public override void TakeDamage(int damage)
     {
-        if (isDefeated) return;
+        if (isDefeated || isDying) return;
 
-        // base.TakeDamage gestiona la reducción de vida y llama a TryMarkDefeated() / OnEnemyDefeated
-        base.TakeDamage(damage);
+        // Gestionamos la vida directamente para evitar que EnemyBase destruya el GameObject
+        currentHealth -= damage;
+        Debug.Log($"[BOSS] Recibió daño. Vida restante: {currentHealth}");
 
         if (currentHealth > 0)
         {
@@ -107,16 +114,47 @@ public class BossEnemy : EnemyBase
 
     private void Die()
     {
+        if (isDying) return;
+        isDying = true;
         isDefeated = true;
+
+        Debug.Log("[BOSS] Secuencia de muerte iniciada.");
+
+        // Desactivar movimiento y colisiones
         rb.linearVelocity = Vector2.zero;
+        if (col != null) col.enabled = false;
         ResetAnimatorMovement();
 
-        if (col != null) col.enabled = false;
+        // Reproducir animación de muerte
+        if (animator != null)
+        {
+            animator.SetTrigger(DeathTrigger);
+        }
 
-        if (animator != null) animator.SetTrigger(DeathTrigger);
+        StartCoroutine(DeathSequenceRoutine());
+    }
 
-        // Se destruye después de permitir que finalice la animación de muerte
-        Destroy(gameObject, 2.5f);
+    private IEnumerator DeathSequenceRoutine()
+    {
+        Debug.Log($"[BOSS] Esperando {deathAnimationDuration} segundos en tiempo real...");
+
+        // WaitForSecondsRealtime garantiza que continúe sin importar la escala de tiempo
+        yield return new WaitForSecondsRealtime(deathAnimationDuration);
+
+        Debug.Log("[BOSS] Tiempo completado. Buscando GameStateManager...");
+
+        GameStateManager gsm = FindFirstObjectByType<GameStateManager>();
+        if (gsm != null)
+        {
+            Debug.Log("[BOSS] GameStateManager encontrado. ¡Ejecutando TriggerVictory()!");
+            gsm.TriggerVictory();
+        }
+        else
+        {
+            Debug.LogError("[BOSS] ERROR: No se encontró GameStateManager en esta escena.");
+        }
+
+        Destroy(gameObject);
     }
 
     private void FaceDirection(float horizontalDirection)
