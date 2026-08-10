@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      abyssdiver_logo_0: -5351258444653227427
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
