@@ -16457,6 +16457,9 @@ MonoBehaviour:
   exitDoor: {fileID: 2043793661}
   victoryPanel: {fileID: 2137189226}
   gameOverPanel: {fileID: 1845947630}
+  victorySFX: {fileID: 8300000, guid: 88735645164d6274b8cb0970e959a7e2, type: 3}
+  gameOverSFX: {fileID: 8300000, guid: 7d438644169fd9e43ad87166c8e842b0, type: 3}
+  sfxVolume: 1
 --- !u!4 &1356245596
 Transform:
   m_ObjectHideFlags: 0

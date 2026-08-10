@@ -498,6 +498,9 @@ MonoBehaviour:
   exitDoor: {fileID: 1701384402}
   victoryPanel: {fileID: 879312122}
   gameOverPanel: {fileID: 1023973599}
+  victorySFX: {fileID: 8300000, guid: 88735645164d6274b8cb0970e959a7e2, type: 3}
+  gameOverSFX: {fileID: 8300000, guid: 7d438644169fd9e43ad87166c8e842b0, type: 3}
+  sfxVolume: 1
 --- !u!4 &40969136
 Transform:
   m_ObjectHideFlags: 0
@@ -12831,6 +12834,8 @@ MonoBehaviour:
   maxLives: 3
   invulnerabilityDuration: 1.5
   blinkInterval: 0.1
+  damageSfx: {fileID: 0}
+  damageSfxVolume: 1
 --- !u!114 &450631968 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: -1590189108431301099, guid: c44d56e714d51724b89c93db613cc47a, type: 3}
