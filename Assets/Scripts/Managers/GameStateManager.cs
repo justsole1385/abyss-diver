@@ -1,17 +1,24 @@
 using UnityEngine;
 
 /// <summary>
-/// Coordina los estados Playing, Victory y GameOver. Escucha eventos de
-/// OxygenController (oxigeno agotado), PlayerHealth (muerte) y ExitDoor / Boss
-/// (victoria), detiene la partida y muestra la pantalla correspondiente.
+/// Coordina los estados Playing, Victory y GameOver.
+/// Escucha eventos de OxygenController (oxígeno agotado),
+/// PlayerHealth (muerte) y ExitDoor / Boss (victoria).
+/// Detiene la partida y muestra la pantalla correspondiente.
 /// </summary>
 public class GameStateManager : MonoBehaviour
 {
-    private enum GameState { Playing, Victory, GameOver }
+    private enum GameState
+    {
+        Playing,
+        Victory,
+        GameOver
+    }
 
     [Header("Referencias del nivel")]
     [Tooltip("PlayerHealth no es singleton: arrastra la instancia del jugador de esta escena.")]
     [SerializeField] private PlayerHealth playerHealth;
+
     [SerializeField] private ExitDoor exitDoor;
 
     [Header("Paneles de UI")]
@@ -21,29 +28,51 @@ public class GameStateManager : MonoBehaviour
     [Header("Efectos de Sonido")]
     [SerializeField] private AudioClip victorySFX;
     [SerializeField] private AudioClip gameOverSFX;
-    [SerializeField] [Range(0f, 1f)] private float sfxVolume = 1f;
+
+    [SerializeField]
+    [Range(0f, 1f)]
+    private float sfxVolume = 1f;
 
     private GameState currentState = GameState.Playing;
+
     private AudioSource audioSource;
+    private OxygenController oxygenController;
 
     private void Awake()
     {
-        // Obtener o crear el componente AudioSource en este GameObject
+        // Obtener o crear AudioSource para los SFX de victoria y derrota.
         audioSource = GetComponent<AudioSource>();
+
         if (audioSource == null)
         {
             audioSource = gameObject.AddComponent<AudioSource>();
         }
-        
-        // Desactivar Play On Awake para que no suene al cargar la escena
+
         audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
+
+        // Obtener OxygenController directamente desde el mismo objeto
+        // donde está PlayerHealth.
+        // Esto evita depender del orden de inicialización del singleton.
+        if (playerHealth != null)
+        {
+            oxygenController = playerHealth.GetComponent<OxygenController>();
+        }
+
+        if (oxygenController == null)
+        {
+            Debug.LogError(
+                "GameStateManager: No se encontró OxygenController en el objeto del PlayerHealth.",
+                this
+            );
+        }
     }
 
     private void OnEnable()
     {
-        if (OxygenController.Instance != null)
+        if (oxygenController != null)
         {
-            OxygenController.Instance.OnOxygenDepleted += HandleGameOver;
+            oxygenController.OnOxygenDepleted += HandleGameOver;
         }
 
         if (playerHealth != null)
@@ -59,9 +88,9 @@ public class GameStateManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (OxygenController.Instance != null)
+        if (oxygenController != null)
         {
-            OxygenController.Instance.OnOxygenDepleted -= HandleGameOver;
+            oxygenController.OnOxygenDepleted -= HandleGameOver;
         }
 
         if (playerHealth != null)
@@ -76,7 +105,8 @@ public class GameStateManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Permite activar la victoria desde fuentes externas (como al derrotar al Jefe en Nivel 3).
+    /// Permite activar la victoria desde fuentes externas,
+    /// como al derrotar al jefe del Nivel 3.
     /// </summary>
     public void TriggerVictory()
     {
@@ -85,19 +115,29 @@ public class GameStateManager : MonoBehaviour
 
     private void HandleGameOver()
     {
-        if (currentState != GameState.Playing) return;
+        if (currentState != GameState.Playing)
+        {
+            return;
+        }
 
         currentState = GameState.GameOver;
+
         PlaySFX(gameOverSFX);
+
         FinishGame(gameOverPanel);
     }
 
     private void HandleVictory()
     {
-        if (currentState != GameState.Playing) return;
+        if (currentState != GameState.Playing)
+        {
+            return;
+        }
 
         currentState = GameState.Victory;
+
         PlaySFX(victorySFX);
+
         FinishGame(victoryPanel);
     }
 
@@ -111,7 +151,11 @@ public class GameStateManager : MonoBehaviour
 
     private void FinishGame(GameObject panelToShow)
     {
-        int finalScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;
+        int finalScore =
+            ScoreManager.Instance != null
+                ? ScoreManager.Instance.CurrentScore
+                : 0;
+
         HighScoreManager.TrySetHighScore(finalScore);
 
         if (panelToShow != null)
@@ -119,6 +163,6 @@ public class GameStateManager : MonoBehaviour
             panelToShow.SetActive(true);
         }
 
-        Time.timeScale = 0f; 
+        Time.timeScale = 0f;
     }
 }
